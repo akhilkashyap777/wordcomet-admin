@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WordComet Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0e12;
+    --surface: #17171e;
+    --border: #2a2a35;
+    --text: #e2e2e8;
+    --muted: #8888a0;
+    --accent: #f59e0b;
+    --accent-dim: rgba(245, 158, 11, 0.12);
+    --green: #34d399;
+    --red: #f87171;
+    --radius: 10px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 520px;
+  }
+
+  .header {
+    margin-bottom: 32px;
+  }
+
+  .header h1 {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .header h1 span { font-size: 20px; }
+
+  .header p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 4px;
+  }
+
+  /* ── Config ── */
+  .config-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .config-bar input {
+    flex: 1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .config-bar input:focus { border-color: var(--accent); }
+
+  .config-bar input::placeholder { color: var(--muted); }
+
+  /* ── Card ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+
+  .card-title {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  /* ── Form ── */
+  .field { margin-bottom: 14px; }
+
+  .field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-bottom: 5px;
+    letter-spacing: 0.3px;
+  }
+
+  .field input,
+  .field textarea {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: none;
+  }
+
+  .field input:focus,
+  .field textarea:focus { border-color: var(--accent); }
+
+  .field input::placeholder,
+  .field textarea::placeholder { color: #555568; }
+
+  .row { display: flex; gap: 10px; }
+  .row .field { flex: 1; }
+
+  .checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+    margin-bottom: 18px;
+  }
+
+  .checkbox-row input[type="checkbox"] {
+    accent-color: var(--accent);
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+  }
+
+  .checkbox-row label {
+    font-size: 13px;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  /* ── Buttons ── */
+  .btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #000;
+  }
+
+  .btn-primary:hover { background: #fbbf24; }
+  .btn-primary:active { transform: scale(0.98); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 10px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--muted);
+    color: var(--text);
+  }
+
+  /* ── Toast ── */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: 'DM Mono', monospace;
+    opacity: 0;
+    transition: all 0.35s ease;
+    pointer-events: none;
+    z-index: 100;
+    white-space: nowrap;
+  }
+
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+
+  .toast.success { background: #064e3b; color: var(--green); border: 1px solid #065f46; }
+  .toast.error { background: #450a0a; color: var(--red); border: 1px solid #7f1d1d; }
+
+  /* ── Status ── */
+  .status-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .stat-box {
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 14px;
+  }
+
+  .stat-box .label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .stat-box .value {
+    font-family: 'DM Mono', monospace;
+    font-size: 15px;
+    margin-top: 4px;
+    color: var(--text);
+    word-break: break-all;
+  }
+
+  .stat-box .value.none { color: #555568; }
+
+  .spinner {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 2px solid transparent;
+    border-top-color: #000;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+    vertical-align: middle;
+    margin-right: 6px;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1><span>☄️</span> WordComet Admin</h1>
+    <p>Push the word of the day to all devices</p>
+  </div>
+
+  <!-- Config -->
+  <div class="config-bar">
+    <input type="text" id="apiUrl" placeholder="https://wordcomet.shyapsneon.tech" value="https://wordcomet.shyapsneon.tech">
+    <input type="password" id="apiKey" placeholder="API Key" style="max-width: 160px;">
+  </div>
+
+  <!-- Set Word -->
+  <div class="card">
+    <div class="card-title">Push Word</div>
+
+    <div class="field">
+      <label>Word</label>
+      <input type="text" id="word" placeholder="Ephemeral">
+    </div>
+
+    <div class="field">
+      <label>Meaning</label>
+      <textarea id="meaning" rows="2" placeholder="Lasting for a very short time"></textarea>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>Part of Speech</label>
+        <input type="text" id="pos" placeholder="Adjective">
+      </div>
+      <div class="field">
+        <label>Example</label>
+        <input type="text" id="example" placeholder="The ephemeral beauty of cherry blossoms.">
+      </div>
+    </div>
+
+    <div class="checkbox-row">
+      <input type="checkbox" id="sendNotif" checked>
+      <label for="sendNotif">Send push notification</label>
+    </div>
+
+    <button class="btn btn-primary" id="pushBtn" onclick="pushWord()">Push Word</button>
+  </div>
+
+  <!-- Status -->
+  <div class="card">
+    <div class="card-title">Current Status</div>
+    <div class="status-grid">
+      <div class="stat-box">
+        <div class="label">Current Word</div>
+        <div class="value none" id="statWord">—</div>
+      </div>
+      <div class="stat-box">
+        <div class="label">Date</div>
+        <div class="value none" id="statDate">—</div>
+      </div>
+      <div class="stat-box">
+        <div class="label">Devices</div>
+        <div class="value none" id="statDevices">—</div>
+      </div>
+      <div class="stat-box">
+        <div class="label">Server</div>
+        <div class="value none" id="statServer">—</div>
+      </div>
+    </div>
+    <button class="btn btn-secondary" style="margin-top: 14px;" onclick="refreshStatus()">Refresh Status</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // ── Helpers ──
+
+  const $ = id => document.getElementById(id);
+  const base = () => $('apiUrl').value.replace(/\/+$/, '');
+  const key = () => $('apiKey').value;
+
+  function toast(msg, type = 'success') {
+    const el = $('toast');
+    el.textContent = msg;
+    el.className = 'toast ' + type;
+    requestAnimationFrame(() => el.classList.add('show'));
+    setTimeout(() => el.classList.remove('show'), 2800);
+  }
+
+  async function api(method, path, body = null) {
+    const headers = { 'Content-Type': 'application/json' };
+    if (key()) headers['x-api-key'] = key();
+    const opts = { method, headers };
+    if (body) opts.body = JSON.stringify(body);
+    const res = await fetch(base() + path, opts);
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || `HTTP ${res.status}`);
+    return data;
+  }
+
+  // ── Push Word ──
+
+  async function pushWord() {
+    const word = $('word').value.trim();
+    const meaning = $('meaning').value.trim();
+    if (!word || !meaning) return toast('Word and meaning are required', 'error');
+    if (!key()) return toast('Enter your API key first', 'error');
+
+    const btn = $('pushBtn');
+    btn.innerHTML = '<span class="spinner"></span>Pushing…';
+    btn.disabled = true;
+
+    try {
+      await api('POST', '/admin/set-word', {
+        word,
+        meaning,
+        part_of_speech: $('pos').value.trim() || 'Unknown',
+        example: $('example').value.trim() || '',
+        send_notification: $('sendNotif').checked
+      });
+      toast(`"${word}" pushed successfully`);
+      refreshStatus();
+    } catch (e) {
+      toast(e.message, 'error');
+    } finally {
+      btn.innerHTML = 'Push Word';
+      btn.disabled = false;
+    }
+  }
+
+  // ── Status ──
+
+  async function refreshStatus() {
+    // Server health
+    try {
+      const health = await api('GET', '/');
+      $('statServer').textContent = health.status || 'running';
+      $('statServer').className = 'value';
+    } catch {
+      $('statServer').textContent = 'offline';
+      $('statServer').className = 'value';
+      $('statServer').style.color = '#f87171';
+    }
+
+    // Current word
+    try {
+      const w = await api('GET', '/word-of-the-day');
+      $('statWord').textContent = w.word || '—';
+      $('statWord').className = 'value';
+      $('statDate').textContent = w.date || '—';
+      $('statDate').className = 'value';
+    } catch {
+      $('statWord').textContent = 'None';
+      $('statWord').className = 'value none';
+      $('statDate').textContent = '—';
+      $('statDate').className = 'value none';
+    }
+
+    // Devices
+    if (key()) {
+      try {
+        const d = await api('GET', '/admin/devices');
+        $('statDevices').textContent = d.count ?? d.device_count ?? '?';
+        $('statDevices').className = 'value';
+      } catch {
+        $('statDevices').textContent = '—';
+        $('statDevices').className = 'value none';
+      }
+    }
+  }
+
+  // ── Init ──
+  refreshStatus();
+</script>
+</body>
+</html>
