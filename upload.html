@@ -301,6 +301,22 @@
       </div>
     </div>
 
+    <div class="row">
+      <div class="field">
+        <label>Pronunciation</label>
+        <input type="text" id="pronunciation" placeholder="ih-FEM-er-uhl">
+      </div>
+      <div class="field">
+        <label>Phonetics</label>
+        <input type="text" id="phonetics" placeholder="/ɪˈfɛm.ər.əl/">
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Language</label>
+      <input type="text" id="language" placeholder="English" value="English">
+    </div>
+
     <div class="checkbox-row">
       <input type="checkbox" id="sendNotif" checked>
       <label for="sendNotif">Send push notification</label>
@@ -380,6 +396,9 @@
         meaning,
         part_of_speech: $('pos').value.trim() || 'Unknown',
         example: $('example').value.trim() || '',
+        pronunciation: $('pronunciation').value.trim() || '',
+        phonetics: $('phonetics').value.trim() || '',
+        language: $('language').value.trim() || 'English',
         send_notification: $('sendNotif').checked
       });
       toast(`"${word}" pushed successfully`);
@@ -400,6 +419,7 @@
       const health = await api('GET', '/');
       $('statServer').textContent = health.status || 'running';
       $('statServer').className = 'value';
+      $('statServer').style.color = '';
     } catch {
       $('statServer').textContent = 'offline';
       $('statServer').className = 'value';
