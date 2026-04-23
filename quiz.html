@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WordComet Admin — Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0e12;
+    --surface: #17171e;
+    --border: #2a2a35;
+    --text: #e2e2e8;
+    --muted: #8888a0;
+    --accent: #f59e0b;
+    --accent-dim: rgba(245, 158, 11, 0.12);
+    --green: #34d399;
+    --red: #f87171;
+    --radius: 10px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 520px;
+  }
+
+  .header {
+    margin-bottom: 32px;
+  }
+
+  .header h1 {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .header h1 span { font-size: 20px; }
+
+  .header p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 4px;
+  }
+
+  /* ── Nav ── */
+  .nav {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .nav a {
+    flex: 1;
+    text-align: center;
+    padding: 10px;
+    border-radius: var(--radius);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .nav a.active {
+    background: var(--accent);
+    color: #000;
+  }
+
+  .nav a:not(.active) {
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+
+  .nav a:not(.active):hover {
+    border-color: var(--muted);
+    color: var(--text);
+  }
+
+  /* ── Config ── */
+  .config-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .config-bar input {
+    flex: 1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .config-bar input:focus { border-color: var(--accent); }
+  .config-bar input::placeholder { color: var(--muted); }
+
+  /* ── Card ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+
+  .card-title {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  /* ── Form ── */
+  .field { margin-bottom: 14px; }
+
+  .field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-bottom: 5px;
+    letter-spacing: 0.3px;
+  }
+
+  .field input,
+  .field textarea,
+  .field select {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: none;
+  }
+
+  .field select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238888a0' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 32px;
+  }
+
+  .field input:focus,
+  .field textarea:focus,
+  .field select:focus { border-color: var(--accent); }
+
+  .field input::placeholder,
+  .field textarea::placeholder { color: #555568; }
+
+  .row { display: flex; gap: 10px; }
+  .row .field { flex: 1; }
+
+  .checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+    margin-bottom: 18px;
+  }
+
+  .checkbox-row input[type="checkbox"] {
+    accent-color: var(--accent);
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+  }
+
+  .checkbox-row label {
+    font-size: 13px;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  /* ── Options ── */
+  .options-group {
+    margin-bottom: 14px;
+  }
+
+  .options-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-bottom: 5px;
+    letter-spacing: 0.3px;
+  }
+
+  .option-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .option-index {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    width: 16px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .option-row input {
+    flex: 1;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .option-row input:focus { border-color: var(--accent); }
+  .option-row input::placeholder { color: #555568; }
+
+  .correct-radio {
+    accent-color: var(--green);
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .correct-label {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 8px;
+    text-align: right;
+    padding-right: 4px;
+  }
+
+  /* ── Hints ── */
+  .hints-group {
+    margin-bottom: 14px;
+  }
+
+  .hints-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-bottom: 5px;
+    letter-spacing: 0.3px;
+  }
+
+  .hint-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .hint-row input {
+    flex: 1;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .hint-row input:focus { border-color: var(--accent); }
+  .hint-row input::placeholder { color: #555568; }
+
+  .hint-remove {
+    background: none;
+    border: none;
+    color: var(--red);
+    font-size: 18px;
+    cursor: pointer;
+    padding: 4px;
+    line-height: 1;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+    flex-shrink: 0;
+  }
+
+  .hint-remove:hover { opacity: 1; }
+
+  .add-hint-btn {
+    background: none;
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 13px;
+    padding: 8px;
+    width: 100%;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .add-hint-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* ── Buttons ── */
+  .btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #000;
+  }
+
+  .btn-primary:hover { background: #fbbf24; }
+  .btn-primary:active { transform: scale(0.98); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 10px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--muted);
+    color: var(--text);
+  }
+
+  /* ── Toast ── */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: 'DM Mono', monospace;
+    opacity: 0;
+    transition: all 0.35s ease;
+    pointer-events: none;
+    z-index: 100;
+    white-space: nowrap;
+  }
+
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+
+  .toast.success { background: #064e3b; color: var(--green); border: 1px solid #065f46; }
+  .toast.error { background: #450a0a; color: var(--red); border: 1px solid #7f1d1d; }
+
+  /* ── Preview ── */
+  .preview-card {
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+
+  .preview-type {
+    font-size: 11px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+
+  .preview-question {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .preview-option {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-bottom: 6px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .preview-option.correct {
+    border-color: var(--green);
+    background: rgba(52, 211, 153, 0.08);
+  }
+
+  .preview-option-letter {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .preview-option.correct .preview-option-letter {
+    border-color: var(--green);
+    color: var(--green);
+  }
+
+  .preview-hints {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+
+  .preview-hint {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .preview-hint::before {
+    content: '💡 ';
+  }
+
+  /* ── Status ── */
+  .status-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .stat-box {
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 14px;
+  }
+
+  .stat-box .label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .stat-box .value {
+    font-family: 'DM Mono', monospace;
+    font-size: 15px;
+    margin-top: 4px;
+    color: var(--text);
+    word-break: break-all;
+  }
+
+  .stat-box .value.none { color: #555568; }
+
+  .spinner {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 2px solid transparent;
+    border-top-color: #000;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+    vertical-align: middle;
+    margin-right: 6px;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1><span>☄️</span> WordComet Admin</h1>
+    <p>Push vocabulary quizzes to all devices</p>
+  </div>
+
+  <!-- Nav -->
+  <div class="nav">
+    <a href="upload.html">Word</a>
+    <a href="quiz.html" class="active">Quiz</a>
+  </div>
+
+  <!-- Config -->
+  <div class="config-bar">
+    <input type="text" id="apiUrl" placeholder="https://wordcomet.shyapsneon.tech" value="https://wordcomet.shyapsneon.tech">
+    <input type="password" id="apiKey" placeholder="API Key" style="max-width: 160px;">
+  </div>
+
+  <!-- Set Quiz -->
+  <div class="card">
+    <div class="card-title">Push Quiz</div>
+
+    <div class="field">
+      <label>Quiz Type</label>
+      <select id="quizType">
+        <option value="word_to_meaning">Word → Meaning</option>
+        <option value="fill_in_blank">Fill in the Blank</option>
+        <option value="synonym">Synonym</option>
+        <option value="antonym">Antonym</option>
+        <option value="usage_check">Usage Check</option>
+        <option value="definition_to_word">Definition → Word</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Question</label>
+      <textarea id="question" rows="2" placeholder="Enter the word, sentence with ___, or definition"></textarea>
+    </div>
+
+    <!-- Options -->
+    <div class="options-group">
+      <label>Options <span style="color: var(--muted); font-weight: 400;">(select the correct one)</span></label>
+      <div class="correct-label">Correct ↓</div>
+      <div class="option-row">
+        <span class="option-index">A</span>
+        <input type="text" id="opt0" placeholder="Option A">
+        <input type="radio" name="correct" value="0" class="correct-radio" checked>
+      </div>
+      <div class="option-row">
+        <span class="option-index">B</span>
+        <input type="text" id="opt1" placeholder="Option B">
+        <input type="radio" name="correct" value="1" class="correct-radio">
+      </div>
+      <div class="option-row">
+        <span class="option-index">C</span>
+        <input type="text" id="opt2" placeholder="Option C">
+        <input type="radio" name="correct" value="2" class="correct-radio">
+      </div>
+      <div class="option-row">
+        <span class="option-index">D</span>
+        <input type="text" id="opt3" placeholder="Option D">
+        <input type="radio" name="correct" value="3" class="correct-radio">
+      </div>
+    </div>
+
+    <!-- Hints -->
+    <div class="hints-group">
+      <label>Hints <span style="color: var(--muted); font-weight: 400;">(1–5, revealed one at a time)</span></label>
+      <div id="hintsContainer">
+        <div class="hint-row">
+          <input type="text" class="hint-input" placeholder="Hint 1 — e.g. It is a Noun">
+          <button class="hint-remove" onclick="removeHint(this)" title="Remove">×</button>
+        </div>
+      </div>
+      <button class="add-hint-btn" id="addHintBtn" onclick="addHint()">+ Add Hint</button>
+    </div>
+
+    <div class="field">
+      <label>Example Sentence</label>
+      <textarea id="example" rows="2" placeholder="Shown after answering"></textarea>
+    </div>
+
+    <div class="checkbox-row">
+      <input type="checkbox" id="sendNotif" checked>
+      <label for="sendNotif">Send push notification</label>
+    </div>
+
+    <button class="btn btn-primary" id="pushBtn" onclick="pushQuiz()">Push Quiz</button>
+  </div>
+
+  <!-- Preview -->
+  <div class="card">
+    <div class="card-title">Live Preview</div>
+    <div id="previewArea">
+      <div style="color: var(--muted); font-size: 13px; text-align: center; padding: 20px 0;">
+        Fill in the form above to see a preview
+      </div>
+    </div>
+  </div>
+
+  <!-- Status -->
+  <div class="card">
+    <div class="card-title">Current Quiz</div>
+    <div class="status-grid">
+      <div class="stat-box">
+        <div class="label">Quiz Type</div>
+        <div class="value none" id="statType">—</div>
+      </div>
+      <div class="stat-box">
+        <div class="label">Question</div>
+        <div class="value none" id="statQuestion">—</div>
+      </div>
+      <div class="stat-box">
+        <div class="label">Date</div>
+        <div class="value none" id="statDate">—</div>
+      </div>
+      <div class="stat-box">
+        <div class="label">Server</div>
+        <div class="value none" id="statServer">—</div>
+      </div>
+    </div>
+    <button class="btn btn-secondary" style="margin-top: 14px;" onclick="refreshStatus()">Refresh Status</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // ── Helpers ──
+  const $ = id => document.getElementById(id);
+  const base = () => $('apiUrl').value.replace(/\/+$/, '');
+  const key = () => $('apiKey').value;
+
+  function toast(msg, type = 'success') {
+    const el = $('toast');
+    el.textContent = msg;
+    el.className = 'toast ' + type;
+    requestAnimationFrame(() => el.classList.add('show'));
+    setTimeout(() => el.classList.remove('show'), 2800);
+  }
+
+  async function api(method, path, body = null) {
+    const headers = { 'Content-Type': 'application/json' };
+    if (key()) headers['x-api-key'] = key();
+    const opts = { method, headers };
+    if (body) opts.body = JSON.stringify(body);
+    const res = await fetch(base() + path, opts);
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || `HTTP ${res.status}`);
+    return data;
+  }
+
+  // ── Hints Management ──
+  let hintCount = 1;
+
+  function addHint() {
+    if (hintCount >= 5) return toast('Maximum 5 hints allowed', 'error');
+    hintCount++;
+    const row = document.createElement('div');
+    row.className = 'hint-row';
+    row.innerHTML = `
+      <input type="text" class="hint-input" placeholder="Hint ${hintCount}">
+      <button class="hint-remove" onclick="removeHint(this)" title="Remove">×</button>
+    `;
+    $('hintsContainer').appendChild(row);
+    if (hintCount >= 5) $('addHintBtn').style.display = 'none';
+    updatePreview();
+  }
+
+  function removeHint(btn) {
+    const rows = $('hintsContainer').querySelectorAll('.hint-row');
+    if (rows.length <= 1) return toast('At least 1 hint required', 'error');
+    btn.parentElement.remove();
+    hintCount--;
+    $('addHintBtn').style.display = '';
+    // Re-number placeholders
+    $('hintsContainer').querySelectorAll('.hint-input').forEach((input, i) => {
+      input.placeholder = `Hint ${i + 1}`;
+    });
+    updatePreview();
+  }
+
+  // ── Live Preview ──
+  function updatePreview() {
+    const type = $('quizType').value;
+    const question = $('question').value.trim();
+    const options = [
+      $('opt0').value.trim(),
+      $('opt1').value.trim(),
+      $('opt2').value.trim(),
+      $('opt3').value.trim(),
+    ];
+    const correctIndex = parseInt(document.querySelector('input[name="correct"]:checked').value);
+    const hints = [...$('hintsContainer').querySelectorAll('.hint-input')]
+      .map(el => el.value.trim())
+      .filter(Boolean);
+
+    if (!question && options.every(o => !o)) {
+      $('previewArea').innerHTML = `
+        <div style="color: var(--muted); font-size: 13px; text-align: center; padding: 20px 0;">
+          Fill in the form above to see a preview
+        </div>`;
+      return;
+    }
+
+    const typeLabels = {
+      word_to_meaning: 'Word → Meaning',
+      fill_in_blank: 'Fill in the Blank',
+      synonym: 'Synonym',
+      antonym: 'Antonym',
+      usage_check: 'Usage Check',
+      definition_to_word: 'Definition → Word',
+    };
+
+    const letters = ['A', 'B', 'C', 'D'];
+
+    let html = `
+      <div class="preview-card">
+        <div class="preview-type">${typeLabels[type] || type}</div>
+        <div class="preview-question">${question || '...'}</div>`;
+
+    options.forEach((opt, i) => {
+      if (!opt) return;
+      const isCorrect = i === correctIndex;
+      html += `
+        <div class="preview-option${isCorrect ? ' correct' : ''}">
+          <span class="preview-option-letter">${letters[i]}</span>
+          ${opt}
+        </div>`;
+    });
+
+    if (hints.length > 0) {
+      html += `<div class="preview-hints">`;
+      hints.forEach(h => {
+        html += `<div class="preview-hint">${h}</div>`;
+      });
+      html += `</div>`;
+    }
+
+    html += `</div>`;
+    $('previewArea').innerHTML = html;
+  }
+
+  // Attach live preview listeners
+  ['quizType', 'question', 'opt0', 'opt1', 'opt2', 'opt3', 'example'].forEach(id => {
+    $(id).addEventListener('input', updatePreview);
+  });
+  $('quizType').addEventListener('change', updatePreview);
+  document.querySelectorAll('input[name="correct"]').forEach(r => {
+    r.addEventListener('change', updatePreview);
+  });
+  $('hintsContainer').addEventListener('input', updatePreview);
+
+  // ── Push Quiz ──
+  async function pushQuiz() {
+    const question = $('question').value.trim();
+    if (!question) return toast('Question is required', 'error');
+    if (!key()) return toast('Enter your API key first', 'error');
+
+    const options = [
+      $('opt0').value.trim(),
+      $('opt1').value.trim(),
+      $('opt2').value.trim(),
+      $('opt3').value.trim(),
+    ];
+
+    if (options.some(o => !o)) return toast('All 4 options are required', 'error');
+
+    const hints = [...$('hintsContainer').querySelectorAll('.hint-input')]
+      .map(el => el.value.trim())
+      .filter(Boolean);
+
+    if (hints.length === 0) return toast('At least 1 hint is required', 'error');
+
+    const correctIndex = parseInt(document.querySelector('input[name="correct"]:checked').value);
+    const example = $('example').value.trim();
+
+    if (!example) return toast('Example sentence is required', 'error');
+
+    const btn = $('pushBtn');
+    btn.innerHTML = '<span class="spinner"></span>Pushing…';
+    btn.disabled = true;
+
+    try {
+      await api('POST', '/admin/set-quiz', {
+        quiz_type: $('quizType').value,
+        question,
+        options,
+        correct_index: correctIndex,
+        hints,
+        example,
+        send_notification: $('sendNotif').checked,
+      });
+      toast('Quiz pushed successfully!');
+      refreshStatus();
+    } catch (e) {
+      toast(e.message, 'error');
+    } finally {
+      btn.innerHTML = 'Push Quiz';
+      btn.disabled = false;
+    }
+  }
+
+  // ── Status ──
+  async function refreshStatus() {
+    try {
+      const health = await api('GET', '/');
+      $('statServer').textContent = health.status || 'running';
+      $('statServer').className = 'value';
+      $('statServer').style.color = '';
+    } catch {
+      $('statServer').textContent = 'offline';
+      $('statServer').className = 'value';
+      $('statServer').style.color = '#f87171';
+    }
+
+    try {
+      const q = await api('GET', '/quiz');
+      $('statType').textContent = q.quiz_type || '—';
+      $('statType').className = 'value';
+      $('statQuestion').textContent = q.question || '—';
+      $('statQuestion').className = 'value';
+      $('statDate').textContent = q.date || '—';
+      $('statDate').className = 'value';
+    } catch {
+      $('statType').textContent = 'None';
+      $('statType').className = 'value none';
+      $('statQuestion').textContent = '—';
+      $('statQuestion').className = 'value none';
+      $('statDate').textContent = '—';
+      $('statDate').className = 'value none';
+    }
+  }
+
+  // ── Init ──
+  refreshStatus();
+</script>
+</body>
+</html>
