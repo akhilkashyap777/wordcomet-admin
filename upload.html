@@ -57,6 +57,40 @@
     margin-top: 4px;
   }
 
+  /* ── Nav ── */
+  .nav {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .nav a {
+    flex: 1;
+    text-align: center;
+    padding: 10px;
+    border-radius: var(--radius);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .nav a.active {
+    background: var(--accent);
+    color: #000;
+  }
+
+  .nav a:not(.active) {
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+
+  .nav a:not(.active):hover {
+    border-color: var(--muted);
+    color: var(--text);
+  }
+
   /* ── Config ── */
   .config-bar {
     display: flex;
@@ -268,6 +302,12 @@
   <div class="header">
     <h1><span>☄️</span> WordComet Admin</h1>
     <p>Push the word of the day to all devices</p>
+  </div>
+
+  <!-- Nav -->
+  <div class="nav">
+    <a href="upload.html" class="active">Word</a>
+    <a href="quiz.html">Quiz</a>
   </div>
 
   <!-- Config -->
