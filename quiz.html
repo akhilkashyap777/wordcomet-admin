@@ -16,6 +16,7 @@
     --accent-dim: rgba(245, 158, 11, 0.12);
     --green: #34d399;
     --red: #f87171;
+    --blue: #60a5fa;
     --radius: 10px;
   }
 
@@ -33,12 +34,10 @@
 
   .container {
     width: 100%;
-    max-width: 520px;
+    max-width: 560px;
   }
 
-  .header {
-    margin-bottom: 32px;
-  }
+  .header { margin-bottom: 32px; }
 
   .header h1 {
     font-size: 22px;
@@ -75,10 +74,7 @@
     transition: all 0.2s;
   }
 
-  .nav a.active {
-    background: var(--accent);
-    color: #000;
-  }
+  .nav a.active { background: var(--accent); color: #000; }
 
   .nav a:not(.active) {
     background: var(--surface);
@@ -132,6 +128,128 @@
     margin-bottom: 16px;
   }
 
+  /* ── Questions List ── */
+  .questions-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .questions-header .card-title { margin-bottom: 0; }
+
+  .q-count {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    background: var(--accent-dim);
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  /* ── Question Block ── */
+  .question-block {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .question-block:focus-within {
+    border-color: #3a3a50;
+  }
+
+  .q-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    cursor: pointer;
+    user-select: none;
+    background: var(--bg);
+  }
+
+  .q-header:hover { background: #111118; }
+
+  .q-header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .q-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .q-summary {
+    font-size: 13px;
+    color: var(--text);
+    max-width: 340px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .q-summary.empty { color: var(--muted); font-style: italic; }
+
+  .q-header-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .q-type-badge {
+    font-size: 10px;
+    color: var(--accent);
+    background: var(--accent-dim);
+    padding: 2px 8px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .q-remove {
+    background: none;
+    border: none;
+    color: var(--red);
+    font-size: 18px;
+    cursor: pointer;
+    padding: 2px 4px;
+    line-height: 1;
+    opacity: 0.5;
+    transition: opacity 0.2s;
+  }
+
+  .q-remove:hover { opacity: 1; }
+
+  .q-chevron {
+    color: var(--muted);
+    font-size: 12px;
+    transition: transform 0.2s;
+  }
+
+  .question-block.open .q-chevron { transform: rotate(180deg); }
+
+  .q-body {
+    display: none;
+    padding: 0 16px 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  .question-block.open .q-body { display: block; }
+
   /* ── Form ── */
   .field { margin-bottom: 14px; }
 
@@ -148,7 +266,7 @@
   .field textarea,
   .field select {
     width: 100%;
-    background: var(--bg);
+    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 8px;
     padding: 10px 12px;
@@ -167,6 +285,7 @@
     background-repeat: no-repeat;
     background-position: right 12px center;
     padding-right: 32px;
+    background-color: var(--surface);
   }
 
   .field input:focus,
@@ -176,42 +295,26 @@
   .field input::placeholder,
   .field textarea::placeholder { color: #555568; }
 
-  .row { display: flex; gap: 10px; }
-  .row .field { flex: 1; }
-
-  .checkbox-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 4px;
-    margin-bottom: 18px;
-  }
-
-  .checkbox-row input[type="checkbox"] {
-    accent-color: var(--accent);
-    width: 15px;
-    height: 15px;
-    cursor: pointer;
-  }
-
-  .checkbox-row label {
-    font-size: 13px;
-    color: var(--muted);
-    cursor: pointer;
-  }
+  .field-mt { margin-top: 14px; }
 
   /* ── Options ── */
-  .options-group {
-    margin-bottom: 14px;
-  }
+  .options-group { margin-bottom: 14px; }
 
-  .options-group label {
+  .options-group > label {
     display: block;
     font-size: 12px;
     font-weight: 500;
     color: var(--muted);
     margin-bottom: 5px;
     letter-spacing: 0.3px;
+  }
+
+  .correct-label {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 6px;
+    text-align: right;
+    padding-right: 4px;
   }
 
   .option-row {
@@ -230,9 +333,9 @@
     flex-shrink: 0;
   }
 
-  .option-row input {
+  .option-row input[type="text"] {
     flex: 1;
-    background: var(--bg);
+    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 8px;
     padding: 10px 12px;
@@ -243,8 +346,8 @@
     transition: border-color 0.2s;
   }
 
-  .option-row input:focus { border-color: var(--accent); }
-  .option-row input::placeholder { color: #555568; }
+  .option-row input[type="text"]:focus { border-color: var(--accent); }
+  .option-row input[type="text"]::placeholder { color: #555568; }
 
   .correct-radio {
     accent-color: var(--green);
@@ -254,20 +357,10 @@
     flex-shrink: 0;
   }
 
-  .correct-label {
-    font-size: 11px;
-    color: var(--muted);
-    margin-bottom: 8px;
-    text-align: right;
-    padding-right: 4px;
-  }
-
   /* ── Hints ── */
-  .hints-group {
-    margin-bottom: 14px;
-  }
+  .hints-group { margin-bottom: 14px; }
 
-  .hints-group label {
+  .hints-group > label {
     display: block;
     font-size: 12px;
     font-weight: 500;
@@ -285,7 +378,7 @@
 
   .hint-row input {
     flex: 1;
-    background: var(--bg);
+    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 8px;
     padding: 10px 12px;
@@ -307,7 +400,7 @@
     cursor: pointer;
     padding: 4px;
     line-height: 1;
-    opacity: 0.6;
+    opacity: 0.5;
     transition: opacity 0.2s;
     flex-shrink: 0;
   }
@@ -332,6 +425,54 @@
     color: var(--accent);
   }
 
+  /* ── Add Question Button ── */
+  .add-question-btn {
+    width: 100%;
+    padding: 12px;
+    background: none;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .add-question-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-dim);
+  }
+
+  /* ── Checkbox ── */
+  .checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+    margin-bottom: 18px;
+  }
+
+  .checkbox-row input[type="checkbox"] {
+    accent-color: var(--accent);
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+  }
+
+  .checkbox-row label {
+    font-size: 13px;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
   /* ── Buttons ── */
   .btn {
     width: 100%;
@@ -345,13 +486,10 @@
     transition: all 0.2s;
   }
 
-  .btn-primary {
-    background: var(--accent);
-    color: #000;
-  }
-
+  .btn-primary { background: var(--accent); color: #000; }
   .btn-primary:hover { background: #fbbf24; }
   .btn-primary:active { transform: scale(0.98); }
+  .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
 
   .btn-secondary {
     background: transparent;
@@ -367,38 +505,70 @@
     color: var(--text);
   }
 
-  /* ── Toast ── */
-  .toast {
-    position: fixed;
-    bottom: 24px;
-    left: 50%;
-    transform: translateX(-50%) translateY(80px);
-    padding: 12px 20px;
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: 500;
+  /* ── Push footer ── */
+  .push-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .push-footer .checkbox-row {
+    margin: 0;
+  }
+
+  .push-footer .featured-label {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .push-footer select {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 28px 6px 10px;
+    color: var(--text);
     font-family: 'DM Mono', monospace;
-    opacity: 0;
-    transition: all 0.35s ease;
-    pointer-events: none;
-    z-index: 100;
-    white-space: nowrap;
+    font-size: 12px;
+    outline: none;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%238888a0' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    background-color: var(--surface);
   }
-
-  .toast.show {
-    transform: translateX(-50%) translateY(0);
-    opacity: 1;
-  }
-
-  .toast.success { background: #064e3b; color: var(--green); border: 1px solid #065f46; }
-  .toast.error { background: #450a0a; color: var(--red); border: 1px solid #7f1d1d; }
 
   /* ── Preview ── */
+  .preview-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .preview-tab {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .preview-tab.active {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-dim);
+  }
+
   .preview-card {
     background: var(--bg);
     border-radius: 8px;
     padding: 16px;
-    margin-bottom: 14px;
   }
 
   .preview-type {
@@ -463,8 +633,13 @@
     margin-bottom: 4px;
   }
 
-  .preview-hint::before {
-    content: '💡 ';
+  .preview-hint::before { content: '💡 '; }
+
+  .preview-empty {
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+    padding: 20px 0;
   }
 
   /* ── Status ── */
@@ -497,6 +672,33 @@
 
   .stat-box .value.none { color: #555568; }
 
+  /* ── Toast ── */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: 'DM Mono', monospace;
+    opacity: 0;
+    transition: all 0.35s ease;
+    pointer-events: none;
+    z-index: 100;
+    white-space: nowrap;
+  }
+
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+
+  .toast.success { background: #064e3b; color: var(--green); border: 1px solid #065f46; }
+  .toast.error { background: #450a0a; color: var(--red); border: 1px solid #7f1d1d; }
+
+  /* ── Spinner ── */
   .spinner {
     display: inline-block;
     width: 14px;
@@ -532,73 +734,33 @@
     <input type="password" id="apiKey" placeholder="API Key" style="max-width: 160px;">
   </div>
 
-  <!-- Set Quiz -->
+  <!-- Questions Builder -->
   <div class="card">
-    <div class="card-title">Push Quiz</div>
-
-    <div class="field">
-      <label>Quiz Type</label>
-      <select id="quizType">
-        <option value="word_to_meaning">Word → Meaning</option>
-        <option value="fill_in_blank">Fill in the Blank</option>
-        <option value="synonym">Synonym</option>
-        <option value="antonym">Antonym</option>
-        <option value="usage_check">Usage Check</option>
-        <option value="definition_to_word">Definition → Word</option>
-      </select>
+    <div class="questions-header">
+      <div class="card-title">Questions</div>
+      <span class="q-count" id="qCount">0 / 50</span>
     </div>
 
-    <div class="field">
-      <label>Question</label>
-      <textarea id="question" rows="2" placeholder="Enter the word, sentence with ___, or definition"></textarea>
-    </div>
+    <div id="questionsContainer"></div>
 
-    <!-- Options -->
-    <div class="options-group">
-      <label>Options <span style="color: var(--muted); font-weight: 400;">(select the correct one)</span></label>
-      <div class="correct-label">Correct ↓</div>
-      <div class="option-row">
-        <span class="option-index">A</span>
-        <input type="text" id="opt0" placeholder="Option A">
-        <input type="radio" name="correct" value="0" class="correct-radio" checked>
-      </div>
-      <div class="option-row">
-        <span class="option-index">B</span>
-        <input type="text" id="opt1" placeholder="Option B">
-        <input type="radio" name="correct" value="1" class="correct-radio">
-      </div>
-      <div class="option-row">
-        <span class="option-index">C</span>
-        <input type="text" id="opt2" placeholder="Option C">
-        <input type="radio" name="correct" value="2" class="correct-radio">
-      </div>
-      <div class="option-row">
-        <span class="option-index">D</span>
-        <input type="text" id="opt3" placeholder="Option D">
-        <input type="radio" name="correct" value="3" class="correct-radio">
-      </div>
-    </div>
+    <button class="add-question-btn" onclick="addQuestion()">
+      <span style="font-size:16px;">+</span> Add Question
+    </button>
+  </div>
 
-    <!-- Hints -->
-    <div class="hints-group">
-      <label>Hints <span style="color: var(--muted); font-weight: 400;">(1–5, revealed one at a time)</span></label>
-      <div id="hintsContainer">
-        <div class="hint-row">
-          <input type="text" class="hint-input" placeholder="Hint 1 — e.g. It is a Noun">
-          <button class="hint-remove" onclick="removeHint(this)" title="Remove">×</button>
-        </div>
+  <!-- Push Controls -->
+  <div class="card">
+    <div class="card-title">Push Settings</div>
+
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom: 18px; flex-wrap: wrap; gap: 10px;">
+      <div class="checkbox-row" style="margin:0;">
+        <input type="checkbox" id="sendNotif" checked>
+        <label for="sendNotif">Send push notification</label>
       </div>
-      <button class="add-hint-btn" id="addHintBtn" onclick="addHint()">+ Add Hint</button>
-    </div>
-
-    <div class="field">
-      <label>Example Sentence</label>
-      <textarea id="example" rows="2" placeholder="Shown after answering"></textarea>
-    </div>
-
-    <div class="checkbox-row">
-      <input type="checkbox" id="sendNotif" checked>
-      <label for="sendNotif">Send push notification</label>
+      <div style="display:flex; align-items:center; gap: 8px;">
+        <span style="font-size:12px; color: var(--muted);">Notify with Q</span>
+        <select id="featuredIndex"></select>
+      </div>
     </div>
 
     <button class="btn btn-primary" id="pushBtn" onclick="pushQuiz()">Push Quiz</button>
@@ -606,29 +768,28 @@
 
   <!-- Preview -->
   <div class="card">
-    <div class="card-title">Live Preview</div>
+    <div class="card-title">Preview</div>
+    <div class="preview-tabs" id="previewTabs"></div>
     <div id="previewArea">
-      <div style="color: var(--muted); font-size: 13px; text-align: center; padding: 20px 0;">
-        Fill in the form above to see a preview
-      </div>
+      <div class="preview-empty">Add questions above to see a preview</div>
     </div>
   </div>
 
   <!-- Status -->
   <div class="card">
-    <div class="card-title">Current Quiz</div>
+    <div class="card-title">Current Quiz on Server</div>
     <div class="status-grid">
       <div class="stat-box">
-        <div class="label">Quiz Type</div>
-        <div class="value none" id="statType">—</div>
-      </div>
-      <div class="stat-box">
-        <div class="label">Question</div>
-        <div class="value none" id="statQuestion">—</div>
+        <div class="label">Total Questions</div>
+        <div class="value none" id="statTotal">—</div>
       </div>
       <div class="stat-box">
         <div class="label">Date</div>
         <div class="value none" id="statDate">—</div>
+      </div>
+      <div class="stat-box">
+        <div class="label">First Question</div>
+        <div class="value none" id="statQuestion" style="font-size:12px;">—</div>
       </div>
       <div class="stat-box">
         <div class="label">Server</div>
@@ -642,11 +803,35 @@
 <div class="toast" id="toast"></div>
 
 <script>
-  // ── Helpers ──
   const $ = id => document.getElementById(id);
   const base = () => $('apiUrl').value.replace(/\/+$/, '');
   const key = () => $('apiKey').value;
 
+  const QUIZ_TYPES = [
+    { value: 'word_to_meaning',     label: 'Word → Meaning' },
+    { value: 'fill_in_blank',       label: 'Fill in the Blank' },
+    { value: 'synonym',             label: 'Synonym' },
+    { value: 'antonym',             label: 'Antonym' },
+    { value: 'usage_check',         label: 'Usage Check' },
+    { value: 'definition_to_word',  label: 'Definition → Word' },
+    { value: 'part_of_speech',      label: 'Part of Speech' },
+    { value: 'countability',        label: 'Countability' },
+    { value: 'refers_to',           label: 'Refers To' },
+    { value: 'word_form',           label: 'Word Form' },
+    { value: 'article',             label: 'Article' },
+    { value: 'tense_identification',         label: 'Tense ID' },
+    { value: 'correct_tense_in_sentence',    label: 'Correct Tense' },
+  ];
+
+  const TYPE_LABEL = Object.fromEntries(QUIZ_TYPES.map(t => [t.value, t.label]));
+
+  // ── State ──
+  let questions = []; // array of { id, open }
+  let qIdCounter = 0;
+
+  function genId() { return ++qIdCounter; }
+
+  // ── Toast ──
   function toast(msg, type = 'success') {
     const el = $('toast');
     el.textContent = msg;
@@ -655,6 +840,7 @@
     setTimeout(() => el.classList.remove('show'), 2800);
   }
 
+  // ── API ──
   async function api(method, path, body = null) {
     const headers = { 'Content-Type': 'application/json' };
     if (key()) headers['x-api-key'] = key();
@@ -666,80 +852,237 @@
     return data;
   }
 
-  // ── Hints Management ──
-  let hintCount = 1;
+  // ── Build type options HTML ──
+  function typeOptionsHTML(selected = 'word_to_meaning') {
+    return QUIZ_TYPES.map(t =>
+      `<option value="${t.value}"${t.value === selected ? ' selected' : ''}>${t.label}</option>`
+    ).join('');
+  }
 
-  function addHint() {
-    if (hintCount >= 5) return toast('Maximum 5 hints allowed', 'error');
-    hintCount++;
+  // ── Add Question ──
+  function addQuestion() {
+    if (questions.length >= 50) return toast('Maximum 50 questions', 'error');
+    const id = genId();
+    questions.push({ id });
+    renderQuestion(id, true);
+    updateMeta();
+    // scroll to new question
+    setTimeout(() => {
+      const el = document.querySelector(`[data-qid="${id}"]`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 50);
+  }
+
+  function renderQuestion(id, open = false) {
+    const container = $('questionsContainer');
+    const idx = questions.findIndex(q => q.id === id);
+
+    const block = document.createElement('div');
+    block.className = 'question-block' + (open ? ' open' : '');
+    block.dataset.qid = id;
+
+    block.innerHTML = `
+      <div class="q-header" onclick="toggleQuestion(${id})">
+        <div class="q-header-left">
+          <span class="q-num" id="qnum-${id}">${idx + 1}</span>
+          <span class="q-summary empty" id="qsummary-${id}">Empty question</span>
+        </div>
+        <div class="q-header-right">
+          <span class="q-type-badge" id="qbadge-${id}">Word → Meaning</span>
+          <button class="q-remove" onclick="removeQuestion(event, ${id})" title="Remove">×</button>
+          <span class="q-chevron" id="qchev-${id}">▾</span>
+        </div>
+      </div>
+      <div class="q-body" id="qbody-${id}">
+        <div class="field field-mt">
+          <label>Quiz Type</label>
+          <select id="qtype-${id}" onchange="onTypeChange(${id})">
+            ${typeOptionsHTML()}
+          </select>
+        </div>
+        <div class="field">
+          <label>Question</label>
+          <textarea id="qquestion-${id}" rows="2" placeholder="Enter the word, sentence with ___, or definition" oninput="onQuestionInput(${id})"></textarea>
+        </div>
+        <div class="options-group">
+          <label>Options <span style="color: var(--muted); font-weight: 400;">(select the correct one)</span></label>
+          <div class="correct-label">Correct ↓</div>
+          ${['A','B','C','D'].map((l,i) => `
+          <div class="option-row">
+            <span class="option-index">${l}</span>
+            <input type="text" id="qopt${i}-${id}" placeholder="Option ${l}" oninput="updatePreviewForActive()">
+            <input type="radio" name="correct-${id}" value="${i}" class="correct-radio" ${i===0?'checked':''} onchange="updatePreviewForActive()">
+          </div>`).join('')}
+        </div>
+        <div class="hints-group">
+          <label>Hints <span style="color: var(--muted); font-weight: 400;">(1–5)</span></label>
+          <div id="qhints-${id}">
+            <div class="hint-row">
+              <input type="text" class="hint-input" placeholder="Hint 1" oninput="updatePreviewForActive()">
+              <button class="hint-remove" onclick="removeHint(this, ${id})" title="Remove">×</button>
+            </div>
+          </div>
+          <button class="add-hint-btn" id="qaddhint-${id}" onclick="addHint(${id})">+ Add Hint</button>
+        </div>
+        <div class="field">
+          <label>Example Sentence</label>
+          <textarea id="qexample-${id}" rows="2" placeholder="Shown after answering"></textarea>
+        </div>
+      </div>
+    `;
+
+    container.appendChild(block);
+  }
+
+  function toggleQuestion(id) {
+    const block = document.querySelector(`[data-qid="${id}"]`);
+    if (!block) return;
+    const wasOpen = block.classList.contains('open');
+    block.classList.toggle('open');
+    // update preview when opening
+    if (!wasOpen) {
+      updatePreviewForQuestion(id);
+      setActivePreviewTab(id);
+    }
+  }
+
+  function removeQuestion(e, id) {
+    e.stopPropagation();
+    if (questions.length <= 1) return toast('At least 1 question required', 'error');
+    questions = questions.filter(q => q.id !== id);
+    const block = document.querySelector(`[data-qid="${id}"]`);
+    if (block) block.remove();
+    updateMeta();
+    rebuildPreviewTabs();
+    updatePreviewForActive();
+  }
+
+  // ── Hints per question ──
+  function addHint(id) {
+    const container = $(`qhints-${id}`);
+    const count = container.querySelectorAll('.hint-row').length;
+    if (count >= 5) return toast('Maximum 5 hints', 'error');
     const row = document.createElement('div');
     row.className = 'hint-row';
     row.innerHTML = `
-      <input type="text" class="hint-input" placeholder="Hint ${hintCount}">
-      <button class="hint-remove" onclick="removeHint(this)" title="Remove">×</button>
+      <input type="text" class="hint-input" placeholder="Hint ${count + 1}" oninput="updatePreviewForActive()">
+      <button class="hint-remove" onclick="removeHint(this, ${id})" title="Remove">×</button>
     `;
-    $('hintsContainer').appendChild(row);
-    if (hintCount >= 5) $('addHintBtn').style.display = 'none';
-    updatePreview();
+    container.appendChild(row);
+    if (container.querySelectorAll('.hint-row').length >= 5) {
+      $(`qaddhint-${id}`).style.display = 'none';
+    }
+    updatePreviewForActive();
   }
 
-  function removeHint(btn) {
-    const rows = $('hintsContainer').querySelectorAll('.hint-row');
+  function removeHint(btn, id) {
+    const container = $(`qhints-${id}`);
+    const rows = container.querySelectorAll('.hint-row');
     if (rows.length <= 1) return toast('At least 1 hint required', 'error');
     btn.parentElement.remove();
-    hintCount--;
-    $('addHintBtn').style.display = '';
-    // Re-number placeholders
-    $('hintsContainer').querySelectorAll('.hint-input').forEach((input, i) => {
-      input.placeholder = `Hint ${i + 1}`;
+    $(`qaddhint-${id}`).style.display = '';
+    container.querySelectorAll('.hint-input').forEach((inp, i) => {
+      inp.placeholder = `Hint ${i + 1}`;
     });
-    updatePreview();
+    updatePreviewForActive();
   }
 
-  // ── Live Preview ──
-  function updatePreview() {
-    const type = $('quizType').value;
-    const question = $('question').value.trim();
-    const options = [
-      $('opt0').value.trim(),
-      $('opt1').value.trim(),
-      $('opt2').value.trim(),
-      $('opt3').value.trim(),
-    ];
-    const correctIndex = parseInt(document.querySelector('input[name="correct"]:checked').value);
-    const hints = [...$('hintsContainer').querySelectorAll('.hint-input')]
-      .map(el => el.value.trim())
-      .filter(Boolean);
+  // ── Live updates ──
+  function onTypeChange(id) {
+    const type = $(`qtype-${id}`).value;
+    const badge = $(`qbadge-${id}`);
+    if (badge) badge.textContent = TYPE_LABEL[type] || type;
+    updatePreviewForActive();
+  }
+
+  function onQuestionInput(id) {
+    const val = $(`qquestion-${id}`).value.trim();
+    const summary = $(`qsummary-${id}`);
+    if (val) {
+      summary.textContent = val;
+      summary.classList.remove('empty');
+    } else {
+      summary.textContent = 'Empty question';
+      summary.classList.add('empty');
+    }
+    updatePreviewForActive();
+  }
+
+  // ── Meta (count + featured select) ──
+  function updateMeta() {
+    $('qCount').textContent = `${questions.length} / 50`;
+
+    const sel = $('featuredIndex');
+    const prev = parseInt(sel.value) || 0;
+    sel.innerHTML = questions.map((q, i) => {
+      const label = $(`qsummary-${q.id}`)?.textContent || `Q${i+1}`;
+      return `<option value="${i}"${i === prev ? ' selected' : ''}>Q${i+1}</option>`;
+    }).join('');
+
+    rebuildPreviewTabs();
+  }
+
+  // ── Preview ──
+  let activePreviewId = null;
+
+  function rebuildPreviewTabs() {
+    const tabs = $('previewTabs');
+    tabs.innerHTML = questions.map((q, i) => {
+      const active = q.id === activePreviewId ? ' active' : '';
+      return `<button class="preview-tab${active}" onclick="setActivePreviewTab(${q.id})">Q${i+1}</button>`;
+    }).join('');
+
+    if (questions.length === 0) {
+      $('previewArea').innerHTML = '<div class="preview-empty">Add questions above to see a preview</div>';
+      activePreviewId = null;
+    } else if (!questions.find(q => q.id === activePreviewId)) {
+      activePreviewId = questions[0].id;
+      setActivePreviewTab(activePreviewId);
+    }
+  }
+
+  function setActivePreviewTab(id) {
+    activePreviewId = id;
+    document.querySelectorAll('.preview-tab').forEach((tab, i) => {
+      tab.classList.toggle('active', questions[i]?.id === id);
+    });
+    updatePreviewForQuestion(id);
+  }
+
+  function updatePreviewForActive() {
+    if (activePreviewId) updatePreviewForQuestion(activePreviewId);
+  }
+
+  function updatePreviewForQuestion(id) {
+    const typeEl = $(`qtype-${id}`);
+    const questionEl = $(`qquestion-${id}`);
+    if (!typeEl || !questionEl) return;
+
+    const type = typeEl.value;
+    const question = questionEl.value.trim();
+    const options = [0,1,2,3].map(i => ($(`qopt${i}-${id}`)?.value || '').trim());
+    const checked = document.querySelector(`input[name="correct-${id}"]:checked`);
+    const correctIndex = checked ? parseInt(checked.value) : 0;
+    const hints = [...($(`qhints-${id}`)?.querySelectorAll('.hint-input') || [])]
+      .map(el => el.value.trim()).filter(Boolean);
+
+    const letters = ['A','B','C','D'];
 
     if (!question && options.every(o => !o)) {
-      $('previewArea').innerHTML = `
-        <div style="color: var(--muted); font-size: 13px; text-align: center; padding: 20px 0;">
-          Fill in the form above to see a preview
-        </div>`;
+      $('previewArea').innerHTML = '<div class="preview-empty">Fill in the question above</div>';
       return;
     }
 
-    const typeLabels = {
-      word_to_meaning: 'Word → Meaning',
-      fill_in_blank: 'Fill in the Blank',
-      synonym: 'Synonym',
-      antonym: 'Antonym',
-      usage_check: 'Usage Check',
-      definition_to_word: 'Definition → Word',
-    };
-
-    const letters = ['A', 'B', 'C', 'D'];
-
     let html = `
       <div class="preview-card">
-        <div class="preview-type">${typeLabels[type] || type}</div>
+        <div class="preview-type">${TYPE_LABEL[type] || type}</div>
         <div class="preview-question">${question || '...'}</div>`;
 
     options.forEach((opt, i) => {
       if (!opt) return;
-      const isCorrect = i === correctIndex;
+      const correct = i === correctIndex;
       html += `
-        <div class="preview-option${isCorrect ? ' correct' : ''}">
+        <div class="preview-option${correct ? ' correct' : ''}">
           <span class="preview-option-letter">${letters[i]}</span>
           ${opt}
         </div>`;
@@ -747,9 +1090,7 @@
 
     if (hints.length > 0) {
       html += `<div class="preview-hints">`;
-      hints.forEach(h => {
-        html += `<div class="preview-hint">${h}</div>`;
-      });
+      hints.forEach(h => { html += `<div class="preview-hint">${h}</div>`; });
       html += `</div>`;
     }
 
@@ -757,57 +1098,63 @@
     $('previewArea').innerHTML = html;
   }
 
-  // Attach live preview listeners
-  ['quizType', 'question', 'opt0', 'opt1', 'opt2', 'opt3', 'example'].forEach(id => {
-    $(id).addEventListener('input', updatePreview);
-  });
-  $('quizType').addEventListener('change', updatePreview);
-  document.querySelectorAll('input[name="correct"]').forEach(r => {
-    r.addEventListener('change', updatePreview);
-  });
-  $('hintsContainer').addEventListener('input', updatePreview);
+  // ── Collect question data ──
+  function collectQuestion(id) {
+    const quiz_type = $(`qtype-${id}`).value;
+    const question = $(`qquestion-${id}`).value.trim();
+    const options = [0,1,2,3].map(i => ($(`qopt${i}-${id}`)?.value || '').trim());
+    const checked = document.querySelector(`input[name="correct-${id}"]:checked`);
+    const correct_index = checked ? parseInt(checked.value) : 0;
+    const hints = [...($(`qhints-${id}`)?.querySelectorAll('.hint-input') || [])]
+      .map(el => el.value.trim()).filter(Boolean);
+    const example = $(`qexample-${id}`).value.trim();
+    return { quiz_type, question, options, correct_index, hints, example };
+  }
 
-  // ── Push Quiz ──
+  function validateQuestion(q, num) {
+    if (!q.question) return `Q${num}: Question text is required`;
+    if (q.options.some(o => !o)) return `Q${num}: All 4 options are required`;
+    if (q.hints.length === 0) return `Q${num}: At least 1 hint is required`;
+    if (!q.example) return `Q${num}: Example sentence is required`;
+    return null;
+  }
+
+  // ── Push ──
   async function pushQuiz() {
-    const question = $('question').value.trim();
-    if (!question) return toast('Question is required', 'error');
     if (!key()) return toast('Enter your API key first', 'error');
+    if (questions.length === 0) return toast('Add at least 1 question', 'error');
 
-    const options = [
-      $('opt0').value.trim(),
-      $('opt1').value.trim(),
-      $('opt2').value.trim(),
-      $('opt3').value.trim(),
-    ];
+    const questionData = questions.map((q, i) => {
+      const d = collectQuestion(q.id);
+      return { ...d, _num: i + 1 };
+    });
 
-    if (options.some(o => !o)) return toast('All 4 options are required', 'error');
+    for (const q of questionData) {
+      const err = validateQuestion(q, q._num);
+      if (err) {
+        // open that question block
+        const block = document.querySelector(`[data-qid="${questions[q._num-1].id}"]`);
+        if (block && !block.classList.contains('open')) {
+          block.classList.add('open');
+          setActivePreviewTab(questions[q._num-1].id);
+        }
+        return toast(err, 'error');
+      }
+    }
 
-    const hints = [...$('hintsContainer').querySelectorAll('.hint-input')]
-      .map(el => el.value.trim())
-      .filter(Boolean);
-
-    if (hints.length === 0) return toast('At least 1 hint is required', 'error');
-
-    const correctIndex = parseInt(document.querySelector('input[name="correct"]:checked').value);
-    const example = $('example').value.trim();
-
-    if (!example) return toast('Example sentence is required', 'error');
+    const payload = {
+      questions: questionData.map(({ _num, ...rest }) => rest),
+      send_notification: $('sendNotif').checked,
+      featured_index: parseInt($('featuredIndex').value) || 0,
+    };
 
     const btn = $('pushBtn');
     btn.innerHTML = '<span class="spinner"></span>Pushing…';
     btn.disabled = true;
 
     try {
-      await api('POST', '/admin/set-quiz', {
-        quiz_type: $('quizType').value,
-        question,
-        options,
-        correct_index: correctIndex,
-        hints,
-        example,
-        send_notification: $('sendNotif').checked,
-      });
-      toast('Quiz pushed successfully!');
+      await api('POST', '/admin/set-quiz', payload);
+      toast(`Quiz with ${questions.length} question${questions.length > 1 ? 's' : ''} pushed!`);
       refreshStatus();
     } catch (e) {
       toast(e.message, 'error');
@@ -832,23 +1179,26 @@
 
     try {
       const q = await api('GET', '/quiz');
-      $('statType').textContent = q.quiz_type || '—';
-      $('statType').className = 'value';
-      $('statQuestion').textContent = q.question || '—';
-      $('statQuestion').className = 'value';
+      $('statTotal').textContent = q.total_questions ?? '—';
+      $('statTotal').className = 'value';
       $('statDate').textContent = q.date || '—';
       $('statDate').className = 'value';
+      const first = q.questions?.[0];
+      $('statQuestion').textContent = first?.question || '—';
+      $('statQuestion').className = 'value';
+      $('statQuestion').style.fontSize = '12px';
     } catch {
-      $('statType').textContent = 'None';
-      $('statType').className = 'value none';
-      $('statQuestion').textContent = '—';
-      $('statQuestion').className = 'value none';
+      $('statTotal').textContent = 'None';
+      $('statTotal').className = 'value none';
       $('statDate').textContent = '—';
       $('statDate').className = 'value none';
+      $('statQuestion').textContent = '—';
+      $('statQuestion').className = 'value none';
     }
   }
 
   // ── Init ──
+  addQuestion(); // start with one empty question
   refreshStatus();
 </script>
 </body>
